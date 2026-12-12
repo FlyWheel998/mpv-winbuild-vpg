@@ -26,7 +26,7 @@ ExternalProject_Add(mpv
         libsixel
         curl
     GIT_REPOSITORY https://github.com/mpv-player/mpv.git
-    GIT_TAG e76a35ec95b27f5cf2d27b043b5e2e0d90e468ae # pinned: VideoPlayerGold patches are made against this commit
+    GIT_TAG b0841e8c4d156b8403dc1876c4cbd9011eb583f3 # pinned: mpv v0.42.0 (2026-12-12 rebase); VideoPlayerGold patches are made against this commit
     # The patch step rewinds the tree ITSELF rather than relying on force_rebuild_git().
     #
     # Two builds failed here with conflicts in filters/user_filters.c, user_filters.h and
@@ -43,7 +43,7 @@ ExternalProject_Add(mpv
     #
     # So: abort any in-progress am, hard-reset to the pin, remove untracked files, then apply.
     # Idempotent from ANY starting state, including a poisoned cache.
-    PATCH_COMMAND ${EXEC} bash -c "cd <SOURCE_DIR> && (git am --abort >/dev/null 2>&1 || true) && git reset --hard e76a35ec95b27f5cf2d27b043b5e2e0d90e468ae -q && git clean -fdq"
+    PATCH_COMMAND ${EXEC} bash -c "cd <SOURCE_DIR> && (git am --abort >/dev/null 2>&1 || true) && git reset --hard b0841e8c4d156b8403dc1876c4cbd9011eb583f3 -q && git clean -fdq"
     COMMAND ${EXEC} git am --3way ${CMAKE_CURRENT_SOURCE_DIR}/mpv-*.patch
     SOURCE_DIR ${SOURCE_LOCATION}
     GIT_CLONE_FLAGS "--filter=tree:0"

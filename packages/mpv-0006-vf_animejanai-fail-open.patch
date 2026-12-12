@@ -1,8 +1,8 @@
-From 6f39df2d196836e1b520ef30892d764560eae0ce Mon Sep 17 00:00:00 2001
+From b21fb2571b8e98e8ab6f5a5773daecc2ba29ac64 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold <127964164+FlyWheel998@users.noreply.github.com>
 Date: Sun, 4 Oct 2026 09:18:43 -0400
-Subject: [PATCH] vf_animejanai: fail open - missing/broken shim plays the
- original picture; inactive AI slot warns
+Subject: [PATCH 06/17] vf_animejanai: fail open - missing/broken shim plays
+ the original picture; inactive AI slot warns
 
 Regression row R-k (PLAN_aji_port Stage R): a missing or non-DLL lib= failed filter creation and took
 the video chain down (exit 2, 'No video'); a slot whose model could not be built fell back to
@@ -88,6 +88,3 @@ index 7b40ad93dc..eed166dbc9 100644
  }
  
  #define OPT_BASE_STRUCT struct opts
--- 
-2.54.0.windows.1
-

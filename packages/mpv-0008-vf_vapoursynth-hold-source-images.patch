@@ -1,8 +1,8 @@
-From c5ba8a6d42902ec6c83a4177afd118f96d408381 Mon Sep 17 00:00:00 2001
+From 4cdc17427a10e8629a7f8697e2d8272a7fddad17 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold snapshot <jestar001@gmail.com>
 Date: Sun, 4 Oct 2026 18:50:15 -0400
-Subject: [PATCH] vf_vapoursynth: hold source images by reference, not by a
- pointer in the frame props
+Subject: [PATCH 08/17] vf_vapoursynth: hold source images by reference, not by
+ a pointer in the frame props
 
 The filtered frame's attributes (colour, HDR/Dolby Vision metadata, ICC, film grain) were taken from a
 raw mp_image pointer stored in the VS frame props ("_MP_IMAGE", no reference held). When a slow,
@@ -194,6 +194,3 @@ index 79b52dbc4b..4cc11494f3 100644
  
      struct mp_autoconvert *conv = mp_autoconvert_create(f);
      if (!conv)
--- 
-2.54.0.windows.1
-

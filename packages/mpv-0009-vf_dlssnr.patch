@@ -1,7 +1,7 @@
-From ee3271034f58bdbf1feb5358704d63493143c9f4 Mon Sep 17 00:00:00 2001
+From 0957889174df892d3d4a049cd32eb58176eaa1e6 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold snapshot <jestar001@gmail.com>
 Date: Sun, 4 Oct 2026 21:37:22 -0400
-Subject: [PATCH] vf_dlssnr: GPU-resident neural relight filter through a
+Subject: [PATCH 09/17] vf_dlssnr: GPU-resident neural relight filter through a
  runtime host library
 
 Plumbing only (CUDA nv12/p010 in, own pool out, ordered after decode on a
@@ -43,10 +43,10 @@ index 4fb06c1f8c..eb0f71bdf5 100644
  extern const struct mp_user_filter_entry vf_fingerprint;
  extern const struct mp_user_filter_entry vf_gpu;
 diff --git a/meson.build b/meson.build
-index 5d140ee9a5..9785411de6 100644
+index 6515d1f7ac..bd84fdcf72 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1402,6 +1402,7 @@ cuda_hwaccel = get_option('cuda-hwaccel').require(
+@@ -1406,6 +1406,7 @@ cuda_hwaccel = get_option('cuda-hwaccel').require(
  features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
  if features['cuda-hwaccel']
      sources += files('video/filter/vf_animejanai.c',
@@ -945,6 +945,3 @@ index 0000000000..d039121cb6
 +    },
 +    .create = vf_dlssnr_create,
 +};
--- 
-2.54.0.windows.1
-

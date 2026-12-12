@@ -1,8 +1,8 @@
-From 0fdf485c799203e7dfcc4de98d348b7882ea8ff5 Mon Sep 17 00:00:00 2001
+From 1e28bfe8f9826fa2889480822ae4df0143abc2db Mon Sep 17 00:00:00 2001
 From: FlyWheel998 <127964164+FlyWheel998@users.noreply.github.com>
 Date: Fri, 20 Nov 2026 22:59:20 -0500
-Subject: [PATCH] w32: VPG_START_HIDDEN - keep hidden until shown by someone
- else; drop it from the environment
+Subject: [PATCH 17/17] w32: VPG_START_HIDDEN - keep hidden until shown by
+ someone else; drop it from the environment
 
 The one-shot version was undone on the couch: the hidden window is resized a
 second time when it moves to the TV (different DPI) and that pass showed it.
@@ -18,10 +18,10 @@ Claude-Session: https://claude.ai/code/session_012jfU48oaLYEXxpnomwYCys
  1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/video/out/w32_common.c b/video/out/w32_common.c
-index 723377a916..acd9941683 100644
+index 3716dac8e6..f73a8360b8 100644
 --- a/video/out/w32_common.c
 +++ b/video/out/w32_common.c
-@@ -1984,17 +1984,25 @@ set_pos_done:
+@@ -1993,17 +1993,25 @@ set_pos_done:
      update_fullscreen_state(w32);
  
      // VPG (2026-11-20, D-2026-11-20-practically-instant): VPG_START_HIDDEN=1 in the environment keeps the window
@@ -52,6 +52,3 @@ index 723377a916..acd9941683 100644
      } else if (!is_visible(w32->window)) {
          if (w32->opts->window_minimized) {
              ShowWindow(w32->window, SW_SHOWMINNOACTIVE);
--- 
-2.54.0.windows.1
-

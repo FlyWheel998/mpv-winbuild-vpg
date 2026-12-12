@@ -1,8 +1,8 @@
-From e2555823952b9b5ce12b7f2323bb142d939a5065 Mon Sep 17 00:00:00 2001
+From 0705189101e59e8ab2c077ca604445fa19f2260a Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold <vpg@localhost>
 Date: Fri, 20 Nov 2026 17:00:20 -0500
-Subject: [PATCH] vf_animejanai: keep-engine - reuse the inference context
- across filter instances
+Subject: [PATCH 15/17] vf_animejanai: keep-engine - reuse the inference
+ context across filter instances
 
 Parks the aji context (with its CUDA stream, events and an FFmpeg device reference) at filter destroy when keep-engine=yes; the next instance on the same CUDA context, same library, same conf/engine/model paths and no larger picture adopts it. A context that reported an error is never parked; a non-matching parked context is destroyed at once; hwdec_cuda drops any context parked on a CUDA context before destroying it (also covers process exit). Review findings D1-D5 and U1 (2026-11-20).
 ---
@@ -392,6 +392,3 @@ index 3995f4644d..d151c2b68d 100644
      hwdec_devices_remove(hw->devs, &p->hwctx);
      av_buffer_unref(&p->hwctx.av_device_ref);
  
--- 
-2.54.0.windows.1
-

@@ -1,15 +1,15 @@
-From 4bed06643b7dc9955189f6963c1affd933ac7c8f Mon Sep 17 00:00:00 2001
+From c7906bc8432ea79632b8ffae1b628b8c3c48f95c Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold snapshot <vpg@localhost>
 Date: Fri, 20 Nov 2026 21:12:22 -0500
-Subject: [PATCH] w32: VPG_START_HIDDEN - keep the window hidden the first time
- it would be shown
+Subject: [PATCH 16/17] w32: VPG_START_HIDDEN - keep the window hidden the
+ first time it would be shown
 
 ---
  video/out/w32_common.c | 15 ++++++++++++++-
  1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/video/out/w32_common.c b/video/out/w32_common.c
-index ba4f3825ec..723377a916 100644
+index f4fd549839..3716dac8e6 100644
 --- a/video/out/w32_common.c
 +++ b/video/out/w32_common.c
 @@ -21,6 +21,7 @@
@@ -20,7 +20,7 @@ index ba4f3825ec..723377a916 100644
  #include <windowsx.h>
  #include <dwmapi.h>
  #include <ole2.h>
-@@ -1982,7 +1983,19 @@ set_pos_done:
+@@ -1991,7 +1992,19 @@ set_pos_done:
  
      update_fullscreen_state(w32);
  
@@ -41,6 +41,3 @@ index ba4f3825ec..723377a916 100644
          if (w32->opts->window_minimized) {
              ShowWindow(w32->window, SW_SHOWMINNOACTIVE);
          } else if (w32->opts->window_maximized && !w32->current_fs) {
--- 
-2.54.0.windows.1
-

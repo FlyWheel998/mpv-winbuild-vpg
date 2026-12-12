@@ -1,8 +1,8 @@
-From 5d7b8df3acc3898d22f955ba89abec5ec98d3024 Mon Sep 17 00:00:00 2001
+From 7dcc3bcfee8e6e8922e8712d27659ef9a0f7f856 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold snapshot <jestar001@gmail.com>
 Date: Fri, 9 Oct 2026 11:45:05 -0400
-Subject: [PATCH] vf_vsrhost: GPU-resident video super-resolution through a
- runtime host library
+Subject: [PATCH 11/17] vf_vsrhost: GPU-resident video super-resolution through
+ a runtime host library
 
 Push/pull plumbing for multi-frame super-resolution hosts: CUDA nv12 in, a
 larger CUDA nv12 frame out (BT.709) from an own pool, input read ahead of
@@ -45,10 +45,10 @@ index eb0f71bdf5..11acefbe0d 100644
  extern const struct mp_user_filter_entry vf_fingerprint;
  extern const struct mp_user_filter_entry vf_gpu;
 diff --git a/meson.build b/meson.build
-index 9785411de6..436fde324e 100644
+index bd84fdcf72..3efc274cc9 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1403,6 +1403,7 @@ features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
+@@ -1407,6 +1407,7 @@ features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
  if features['cuda-hwaccel']
      sources += files('video/filter/vf_animejanai.c',
                       'video/filter/vf_dlssnr.c',
@@ -987,6 +987,3 @@ index 0000000000..ce88b1c515
 +#endif
 +
 +#endif
--- 
-2.54.0.windows.1
-

@@ -1,8 +1,8 @@
-From 72abcdd38cc0d62dc1e6f2756108065fdbde1c27 Mon Sep 17 00:00:00 2001
+From 5d423763d70816a2b652fadec415a61dfc458872 Mon Sep 17 00:00:00 2001
 From: FlyWheel998 <127964164+FlyWheel998@users.noreply.github.com>
 Date: Mon, 16 Nov 2026 01:05:50 -0500
-Subject: [PATCH] sd_lavc: --image-subs-bar moves bitmap subtitles into the
- bottom black bar
+Subject: [PATCH 14/17] sd_lavc: --image-subs-bar moves bitmap subtitles into
+ the bottom black bar
 
 --sub-pos can only move PGS/VobSub/DVB bitmaps inside the subtitle canvas, which
 is then mapped onto the video rectangle, so they can never reach the letterbox
@@ -19,10 +19,10 @@ Claude-Session: https://claude.ai/code/session_012jfU48c4Xqsq2oSLMcyRHT
  3 files changed, 36 insertions(+)
 
 diff --git a/options/options.c b/options/options.c
-index e8b590af8c..378455272c 100644
+index a432414551..6453e3c207 100644
 --- a/options/options.c
 +++ b/options/options.c
-@@ -310,6 +310,7 @@ const struct m_sub_options mp_subtitle_sub_opts = {
+@@ -309,6 +309,7 @@ const struct m_sub_options mp_subtitle_sub_opts = {
          {"stretch-dvd-subs", OPT_BOOL(stretch_dvd_subs)},
          {"stretch-image-subs-to-screen", OPT_BOOL(stretch_image_subs)},
          {"image-subs-video-resolution", OPT_BOOL(image_subs_video_res)},
@@ -31,7 +31,7 @@ index e8b590af8c..378455272c 100644
          {"sub-fix-timing-threshold", OPT_INT(sub_fix_timing_threshold)},
          {"sub-fix-timing-keep", OPT_INT(sub_fix_timing_keep)},
 diff --git a/options/options.h b/options/options.h
-index 26a791343f..4472aae513 100644
+index 1f8e7cb093..6571e17278 100644
 --- a/options/options.h
 +++ b/options/options.h
 @@ -102,6 +102,7 @@ struct mp_subtitle_opts {
@@ -87,6 +87,3 @@ index ce9416e8da..2838be0470 100644
      if (priv->prevret_num != res->num_parts)
          res->change_id++;
  
--- 
-2.54.0.windows.1
-

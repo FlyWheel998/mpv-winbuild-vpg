@@ -1,8 +1,8 @@
-From d91db3229ebdc99020f21ef0c21c88cb9849d2a0 Mon Sep 17 00:00:00 2001
+From b1daadd9bbf430dadbbcaf0fa6e9b09f6a256dea Mon Sep 17 00:00:00 2001
 From: FlyWheel998 <127964164+FlyWheel998@users.noreply.github.com>
 Date: Sun, 8 Nov 2026 23:13:52 -0500
-Subject: [PATCH] vf_vsrhost: 10-bit P010 + HDR input for hosts with ABI 2
- (host tone-maps)
+Subject: [PATCH 13/17] vf_vsrhost: 10-bit P010 + HDR input for hosts with ABI
+ 2 (host tone-maps)
 
 A host that exports vsh_caps() with VSH_CAP_P010_HDR now receives the
 decoder's 10-bit CUDA surfaces unconverted, with the source colour
@@ -301,6 +301,3 @@ index ce88b1c515..57e64f7ae7 100644
  typedef int         (*vsh_event_fn)(struct vsh *, void **);
  typedef int         (*vsh_simple_fn)(struct vsh *);
  typedef int         (*vsh_pull_fn)(struct vsh *, const struct vsh_frame *, int64_t *);
--- 
-2.54.0.windows.1
-

@@ -1,7 +1,7 @@
-From f301bc7958592cc3ae76a4b0a7b6e6194f3cbcb9 Mon Sep 17 00:00:00 2001
+From 952b53c007f29b69b03e765a3dd266644c1594f5 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold <127964164+FlyWheel998@users.noreply.github.com>
 Date: Sun, 20 Sep 2026 13:37:38 -0400
-Subject: [PATCH] vf_nvvfx: NVIDIA Video Effects denoise/de-blocking as a
+Subject: [PATCH 02/17] vf_nvvfx: NVIDIA Video Effects denoise/de-blocking as a
  GPU-resident mpv filter
 
 Runs the SDK effect on the decoder's own CUDA frames, removing the 57.7 ms host
@@ -36,7 +36,7 @@ is invisible in 8-bit SDR and not invisible in 10-bit PQ.
  create mode 100644 video/filter/vf_nvvfx_ptx.h
 
 diff --git a/filters/user_filters.c b/filters/user_filters.c
-index fa92fd8..015341a 100644
+index fa92fd8e59..015341ab9b 100644
 --- a/filters/user_filters.c
 +++ b/filters/user_filters.c
 @@ -109,6 +109,9 @@ const struct mp_user_filter_entry *vf_list[] = {
@@ -50,7 +50,7 @@ index fa92fd8..015341a 100644
  };
  
 diff --git a/filters/user_filters.h b/filters/user_filters.h
-index ce6bde1..3448e1d 100644
+index ce6bde1448..3448e1d9a6 100644
 --- a/filters/user_filters.h
 +++ b/filters/user_filters.h
 @@ -40,3 +40,4 @@ extern const struct mp_user_filter_entry vf_amf_frc;
@@ -59,10 +59,10 @@ index ce6bde1..3448e1d 100644
  extern const struct mp_user_filter_entry vf_cudapass;
 +extern const struct mp_user_filter_entry vf_nvvfx;
 diff --git a/meson.build b/meson.build
-index 350b8b5..7cc0a84 100644
+index e1fbc3ccbb..7a880db931 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1403,6 +1403,9 @@ features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
+@@ -1407,6 +1407,9 @@ features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
  if features['cuda-hwaccel']
      sources += files('video/out/hwdec/hwdec_cuda.c',
                       'video/filter/vf_cudapass.c')
@@ -74,7 +74,7 @@ index 350b8b5..7cc0a84 100644
  cuda_interop = get_option('cuda-interop').require(
 diff --git a/video/filter/vf_nvvfx.c b/video/filter/vf_nvvfx.c
 new file mode 100644
-index 0000000..0ee4444
+index 0000000000..0ee44444d7
 --- /dev/null
 +++ b/video/filter/vf_nvvfx.c
 @@ -0,0 +1,674 @@
@@ -754,7 +754,7 @@ index 0000000..0ee4444
 +};
 diff --git a/video/filter/vf_nvvfx_ptx.h b/video/filter/vf_nvvfx_ptx.h
 new file mode 100644
-index 0000000..36388b7
+index 0000000000..36388b76d2
 --- /dev/null
 +++ b/video/filter/vf_nvvfx_ptx.h
 @@ -0,0 +1,490 @@
@@ -1248,6 +1248,3 @@ index 0000000..36388b7
 +    "\n"
 +    "\n"
 +;
--- 
-2.54.0.windows.1
-

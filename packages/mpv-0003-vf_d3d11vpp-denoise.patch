@@ -1,7 +1,7 @@
-From e88f509f120c87d9540906031b6022ca066817ac Mon Sep 17 00:00:00 2001
+From 2356ca7a3b259ed9f6f44fdfa3646797a57cc4d7 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold <127964164+FlyWheel998@users.noreply.github.com>
 Date: Thu, 24 Sep 2026 15:00:00 -0400
-Subject: [PATCH] vf_d3d11vpp: explicit noise reduction via
+Subject: [PATCH 03/17] vf_d3d11vpp: explicit noise reduction via
  VideoProcessorSetStreamFilter
 
 mpv disables the video processor's automatic processing:
@@ -39,10 +39,10 @@ unchanged at 61.4.
  2 files changed, 62 insertions(+), 1 deletion(-)
 
 diff --git a/DOCS/man/vf.rst b/DOCS/man/vf.rst
-index ea560c8..4eb68fd 100644
+index a1f036ac29..7da0235341 100644
 --- a/DOCS/man/vf.rst
 +++ b/DOCS/man/vf.rst
-@@ -769,6 +769,16 @@ Available mpv-only filters are:
+@@ -770,6 +770,16 @@ Available mpv-only filters are:
      ``nvidia-true-hdr``
          Enable NVIDIA RTX Video HDR processing. This only converts SDR to HDR,
          so it is ignored when the source is already HDR.
@@ -60,7 +60,7 @@ index ea560c8..4eb68fd 100644
  ``amf_frc``
      AMD Frame Rate Conversion filter. Requires AMD hardware and drivers
 diff --git a/video/filter/vf_d3d11vpp.c b/video/filter/vf_d3d11vpp.c
-index 0b5ca24..def05dd 100644
+index 6706c73b21..170f54ab41 100644
 --- a/video/filter/vf_d3d11vpp.c
 +++ b/video/filter/vf_d3d11vpp.c
 @@ -92,6 +92,7 @@ struct opts {

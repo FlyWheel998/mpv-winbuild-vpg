@@ -1,7 +1,8 @@
-From 5ebeead18514ca6e23c39f0222f4a414d1a2feaf Mon Sep 17 00:00:00 2001
+From 92edc469abf031b08189bf57a6bf9fcd4c112e1f Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold snapshot <jestar001@gmail.com>
 Date: Mon, 26 Oct 2026 16:01:27 -0400
-Subject: [PATCH] vf_vr2d: VR180/VR360 to a flat view, GPU resident (CUDA)
+Subject: [PATCH 12/17] vf_vr2d: VR180/VR360 to a flat view, GPU resident
+ (CUDA)
 
 One eye of a stereo VR frame is reprojected through a virtual camera in
 CUDA memory, before any upscaler, so vf_nvvfx VSR enlarges only the part
@@ -42,10 +43,10 @@ index 11acefbe0d..9a3bff8b1b 100644
  extern const struct mp_user_filter_entry vf_fingerprint;
  extern const struct mp_user_filter_entry vf_gpu;
 diff --git a/meson.build b/meson.build
-index 436fde324e..0c4ca4c1d2 100644
+index 3efc274cc9..61bfaed92f 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1404,6 +1404,7 @@ if features['cuda-hwaccel']
+@@ -1408,6 +1408,7 @@ if features['cuda-hwaccel']
      sources += files('video/filter/vf_animejanai.c',
                       'video/filter/vf_dlssnr.c',
                       'video/filter/vf_vsrhost.c',
@@ -3747,6 +3748,3 @@ index 0000000000..2106ef92bf
 +    "	ret;\n"
 +    "\n"
 +    "}\n";
--- 
-2.54.0.windows.1
-

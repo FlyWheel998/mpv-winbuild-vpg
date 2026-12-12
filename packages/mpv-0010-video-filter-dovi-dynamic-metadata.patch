@@ -1,8 +1,8 @@
-From 8a02fd0396ffd02a4ba88b0821c5b5bfb8ba1224 Mon Sep 17 00:00:00 2001
+From 57af255513b90eb7c4cbc0a4a0d8e17785f3dbb2 Mon Sep 17 00:00:00 2001
 From: FlyWheel998 <127964164+FlyWheel998@users.noreply.github.com>
 Date: Mon, 5 Oct 2026 03:07:04 -0400
-Subject: [PATCH] video/filter: take each frame's own Dolby Vision/HDR dynamic
- metadata after out_params
+Subject: [PATCH 10/17] video/filter: take each frame's own Dolby Vision/HDR
+ dynamic metadata after out_params
 
 vf_animejanai, vf_dlssnr and vf_d3d11vpp copy the input attributes and then
 overwrite out->params with out_params cached at (re)configure time. Those
@@ -44,10 +44,10 @@ index eed166dbc9..30bed265df 100644
  
  #if HAVE_D3D11
 diff --git a/video/filter/vf_d3d11vpp.c b/video/filter/vf_d3d11vpp.c
-index def05ddd37..9fa614b92c 100644
+index 170f54ab41..bd72b9d4f3 100644
 --- a/video/filter/vf_d3d11vpp.c
 +++ b/video/filter/vf_d3d11vpp.c
-@@ -590,6 +590,10 @@ static struct mp_image *render(struct mp_filter *vf)
+@@ -612,6 +612,10 @@ static struct mp_image *render(struct mp_filter *vf)
      mp_image_copy_attributes(out, in);
      // TODO: sanitize out_params based the processing enabled.
      out->params = p->out_params;
@@ -56,8 +56,8 @@ index def05ddd37..9fa614b92c 100644
 +    // libplacebo dereferences a freed Dolby Vision RPU (assert num_pivots / access violation).
 +    mp_image_params_update_dynamic(&out->params, &in->params, false);
  
-     D3D11_VIDEO_FRAME_FORMAT d3d_frame_format;
-     if (!mp_refqueue_should_deint(p->queue)) {
+     ID3D11VideoContext_VideoProcessorSetStreamFrameFormat(p->video_ctx,
+                                                           p->video_proc,
 diff --git a/video/filter/vf_dlssnr.c b/video/filter/vf_dlssnr.c
 index d039121cb6..a2a6d3b443 100644
 --- a/video/filter/vf_dlssnr.c
@@ -73,6 +73,3 @@ index d039121cb6..a2a6d3b443 100644
      out->pts = in->pts;
  
      CUcontext dummy;
--- 
-2.54.0.windows.1
-

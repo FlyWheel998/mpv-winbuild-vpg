@@ -21,7 +21,7 @@ ExternalProject_Add(libplacebo
     # patches were made against (= packages/LOCK.txt), clean, apply. Nothing here watches the
     # recipe, so a run that changes a patch must be dispatched with the custom command
     # `ninja -C build_x86_64_v3 libplacebo-fullclean mpv-fullclean` (FINDINGS line ~9035).
-    PATCH_COMMAND ${EXEC} bash -c "cd <SOURCE_DIR> && (git am --abort >/dev/null 2>&1 || true) && git reset --hard 92b5ac6db79f4d680eb656692f7bf51e9606f42a -q && git clean -fdq"
+    PATCH_COMMAND ${EXEC} bash -c "cd <SOURCE_DIR> && (git am --abort >/dev/null 2>&1 || true) && git reset --hard 275f7dea27924cdd34ab2e6c20e448b6bc4fab65 -q && git clean -fdq"
     COMMAND ${EXEC} git am --3way ${CMAKE_CURRENT_SOURCE_DIR}/libplacebo-*.patch
     CONFIGURE_COMMAND ""
     COMMAND bash -c "rm -rf <SOURCE_DIR>/3rdparty/glad"

@@ -1,8 +1,8 @@
-From d3ca68f9d06e5daa8e37270731eda5b529111f3b Mon Sep 17 00:00:00 2001
+From 5244dcaae9cb93a242edf66e04a8ed51b1001cc6 Mon Sep 17 00:00:00 2001
 From: VideoPlayerGold <127964164+FlyWheel998@users.noreply.github.com>
 Date: Sun, 20 Sep 2026 09:01:57 -0400
-Subject: [PATCH] vf_cudapass: identity CUDA filter (device-to-device copy
- spike)
+Subject: [PATCH 01/17] vf_cudapass: identity CUDA filter (device-to-device
+ copy spike)
 
 Adds a native user filter that takes cuda[nv12|p010] frames from nvdec,
 copies each plane D2D into a filter-owned CUDA allocation under a
@@ -20,7 +20,7 @@ Built only when the cuda-hwaccel feature is enabled.
  create mode 100644 video/filter/vf_cudapass.c
 
 diff --git a/filters/user_filters.c b/filters/user_filters.c
-index ea7b69c..fa92fd8 100644
+index ea7b69c990..fa92fd8e59 100644
 --- a/filters/user_filters.c
 +++ b/filters/user_filters.c
 @@ -107,6 +107,9 @@ const struct mp_user_filter_entry *vf_list[] = {
@@ -34,7 +34,7 @@ index ea7b69c..fa92fd8 100644
  
  static bool get_vf_desc(struct m_obj_desc *dst, int index)
 diff --git a/filters/user_filters.h b/filters/user_filters.h
-index f2c31ef..ce6bde1 100644
+index f2c31ef66b..ce6bde1448 100644
 --- a/filters/user_filters.h
 +++ b/filters/user_filters.h
 @@ -39,3 +39,4 @@ extern const struct mp_user_filter_entry vf_d3d11vpp;
@@ -43,10 +43,10 @@ index f2c31ef..ce6bde1 100644
  extern const struct mp_user_filter_entry vf_gpu;
 +extern const struct mp_user_filter_entry vf_cudapass;
 diff --git a/meson.build b/meson.build
-index 8fed718..350b8b5 100644
+index b15f310306..e1fbc3ccbb 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -1401,7 +1401,8 @@ cuda_hwaccel = get_option('cuda-hwaccel').require(
+@@ -1405,7 +1405,8 @@ cuda_hwaccel = get_option('cuda-hwaccel').require(
  )
  features += {'cuda-hwaccel': cuda_hwaccel.allowed()}
  if features['cuda-hwaccel']
@@ -58,7 +58,7 @@ index 8fed718..350b8b5 100644
  cuda_interop = get_option('cuda-interop').require(
 diff --git a/video/filter/vf_cudapass.c b/video/filter/vf_cudapass.c
 new file mode 100644
-index 0000000..f484371
+index 0000000000..f484371837
 --- /dev/null
 +++ b/video/filter/vf_cudapass.c
 @@ -0,0 +1,383 @@
@@ -445,6 +445,3 @@ index 0000000..f484371
 +    },
 +    .create = vf_cudapass_create,
 +};
--- 
-2.54.0.windows.1
-
